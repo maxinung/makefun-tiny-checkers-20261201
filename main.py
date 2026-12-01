@@ -65,16 +65,16 @@ def un(b,mv,cp,cr):
  if cr:p-=1
  for m,v in cp:b[m]=v
  b[mv[0]]=p
-T={};ND=0;LIM=20000
+T={};ND=0;LIM=24000
 class A(Exception):pass
 def sr(b,s,d,a,be,pl):
  global ND
  ND+=1
  if ND>LIM:raise A
  if len(T)>300000:T.clear()
- k=(bytes(b),s,d);e=T.get(k)
- if e:
-  v,fl,mv=e
+ k=(bytes(b),s);e=T.get(k)
+ if e and e[3]>=d:
+  v,fl,mv,_=e
   if fl==0:return v
   if fl==1 and v>=be:return v
   if fl==2 and v<=a:return v
@@ -93,7 +93,7 @@ def sr(b,s,d,a,be,pl):
  fl=0
  if bs<=ao:fl=2
  elif bs>=be:fl=1
- T[k]=(bs,fl,bm)
+ T[k]=(bs,fl,bm,d)
  return bs
 def ch(b,s,legal):
  global ND
